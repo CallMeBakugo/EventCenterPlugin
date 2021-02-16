@@ -71,6 +71,11 @@ protected:
 private:
 	URedisObject* redis;
 
+	// Handle callbacks.
+	// NB(bt): Declared 'UFUNCTION()' so reflection enables as a delegate callback.
+	UFUNCTION()
+	void SubscribeCallback(FString Channel, FString Message);
+
 public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
