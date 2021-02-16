@@ -41,6 +41,14 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "EventCenter")
 		FString redisPassword;
 
+	/** Construct Redis Object.*/
+	UFUNCTION(BlueprintCallable, Category = "EventCenter")
+		void ConstructClient();
+
+	/** Connect to Redis.*/
+	UFUNCTION(BlueprintCallable, Category = "EventCenter")
+		void Init();
+
 	/** Subscribe to a named Redis PubSub channel. */
 	UFUNCTION(BlueprintCallable, Category = "EventCenter")
 		void Subscribe(const FString& Channel);
