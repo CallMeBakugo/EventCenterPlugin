@@ -24,7 +24,11 @@ public:
 
 	/** Mesh to use */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawnableActor", meta = (AllowPrivateAccess = "true"))
-		class UStaticMeshComponent* BaseMesh;
+		class UStaticMeshComponent* BaseMeshComponent;
+
+	/** Mesh to use */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawnableActor", meta = (AllowPrivateAccess = "true"))
+		class UStaticMesh* BaseMesh;
 
 protected:
 	// Called when the game starts or when spawned

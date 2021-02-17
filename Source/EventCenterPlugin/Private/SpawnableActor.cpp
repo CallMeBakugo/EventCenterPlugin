@@ -14,7 +14,12 @@ ASpawnableActor::ASpawnableActor()
 
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaseMeshAsset(TEXT("StaticMesh'/Game/StarterContent/Props/MaterialSphere.MaterialSphere'"));
     //static ConstructorHelpers::FObjectFinder<UStaticMesh> BaseMeshAsset(TEXT("StaticMesh'/Game/StarterContent/Props/MaterialSphere.uasset'"));
-    UStaticMesh* Asset = BaseMeshAsset.Object;
+    //UStaticMesh* Asset = BaseMeshAsset.Object;
+    BaseMesh = BaseMeshAsset.Object;
+
+
+    BaseMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BaseMesh"));
+    BaseMeshComponent->SetupAttachment(RootComponent);
 }
 
 ASpawnableActor::~ASpawnableActor()
