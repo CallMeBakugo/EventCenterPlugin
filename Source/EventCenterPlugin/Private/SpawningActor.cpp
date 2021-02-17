@@ -58,3 +58,10 @@ void ASpawningActor::Spawn()
 	spawnedActor->StartDestroyTimer(10.0);
 }
 
+void ASpawningActor::SpawnCallback(FString Channel, FString Message)
+{
+	UE_LOG(EventSourceLog, Log, TEXT("SpawnCallback()"));
+
+	Spawn();
+}
+

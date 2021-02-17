@@ -24,6 +24,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "SpawningActor")
 		void Spawn();
 
+	/** Create actor with delegation callback. */
+	UFUNCTION(BlueprintCallable, Category = "SpawningActor")
+		void SpawnCallback(FString Channel, FString Message);
+
 	/** Mesh to use */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawningActor", meta = (AllowPrivateAccess = "true"))
 		class UStaticMeshComponent* BaseMesh;

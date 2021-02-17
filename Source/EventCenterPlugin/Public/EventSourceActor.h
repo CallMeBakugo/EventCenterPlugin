@@ -18,6 +18,8 @@ DECLARE_LOG_CATEGORY_EXTERN(EventSourceLog, Log, All);
  * Manages an underlying Redis pubsub subscription and coordinates dispatch to other actors.
  */
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FMySubscriberDelegate, FString, Channel, FString, Message);
+
 // NB(bt): "Blueprintable" seems to remove the ability to add BP event nodes.
 UCLASS()
 class EVENTCENTERPLUGIN_API AEventSourceActor : public AActor
@@ -61,6 +63,9 @@ public:
 	UPROPERTY(BlueprintAssignable)
 		FSubscribeReply SubscribeReplyy;
 
+	/** Again, what do. */
+	UPROPERTY(BlueprintAssignable)
+		FMySubscriberDelegate MyDelegate;
 
 protected:
 	// Called when the game starts or when spawned
@@ -74,7 +79,7 @@ private:
 	// Handle callbacks.
 	// NB(bt): Declared 'UFUNCTION()' so reflection enables as a delegate callback.
 	UFUNCTION()
-	void SubscribeCallback(FString Channel, FString Message);
+	void InternalSubscribeCallback(FString Channel, FString Message);
 
 public:
 	// Called every frame
