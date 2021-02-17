@@ -20,6 +20,8 @@ ASpawnableActor::ASpawnableActor()
 
     BaseMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BaseMesh"));
     BaseMeshComponent->SetupAttachment(RootComponent);
+
+    BaseMeshComponent->SetStaticMesh(BaseMesh);
 }
 
 ASpawnableActor::~ASpawnableActor()
