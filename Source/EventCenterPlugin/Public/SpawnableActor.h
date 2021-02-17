@@ -3,6 +3,7 @@
 // Unreal Core
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
+#include "Engine/EngineTypes.h"
 
 // EventCenterPlugin
 #include "SpawnableActor.generated.h"
@@ -22,17 +23,26 @@ public:
 
 	/** Mesh to use */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawnableActor", meta = (AllowPrivateAccess = "true"))
-		class UStaticMeshComponent* BaseMeshComponent;
+	class UStaticMeshComponent* BaseMeshComponent;
 
 	/** Mesh to use */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawnableActor", meta = (AllowPrivateAccess = "true"))
-		class UStaticMesh* BaseMesh;
+	class UStaticMesh* BaseMesh;
+
+	/** Set a timer to destroy this actor. */
+	void StartDestroyTimer(float seconds);
 
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
 	virtual void BeginDestroy() override;
+
+	// Destroy timer callback.
+	void InvokeDestroy();
+
+	// (Optional) destroy callback timer.
+	FTimerHandle DestroyTimer;
 
 public:
 	// Called every frame

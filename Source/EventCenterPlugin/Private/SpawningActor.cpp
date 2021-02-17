@@ -61,5 +61,7 @@ void ASpawningActor::Spawn()
 	// TODO(bt): This will memory leak.
 	ASpawnableActor* spawnedActor = (ASpawnableActor*)GetWorld()->SpawnActor(ASpawnableActor::StaticClass());
 	spawnedActor->SetActorLocationAndRotation(location, rotation, false, 0, ETeleportType::ResetPhysics);
+
+	spawnedActor->StartDestroyTimer(10.0);
 }
 

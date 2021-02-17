@@ -43,3 +43,14 @@ void ASpawnableActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 }
+
+
+void ASpawnableActor::StartDestroyTimer(float seconds)
+{
+	GetWorldTimerManager().SetTimer(DestroyTimer, this, &ASpawnableActor::InvokeDestroy, seconds);
+}
+
+void ASpawnableActor::InvokeDestroy()
+{
+	Destroy();
+}
