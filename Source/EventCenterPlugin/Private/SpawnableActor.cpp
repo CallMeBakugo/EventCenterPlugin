@@ -12,16 +12,17 @@ ASpawnableActor::ASpawnableActor()
 	// You can turn this off to improve performance if you don't need it.
     PrimaryActorTick.bCanEverTick = true;
 
+	// Attach a mesh to the object.
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BaseMeshAsset(TEXT("StaticMesh'/Game/StarterContent/Props/MaterialSphere.MaterialSphere'"));
-    //static ConstructorHelpers::FObjectFinder<UStaticMesh> BaseMeshAsset(TEXT("StaticMesh'/Game/StarterContent/Props/MaterialSphere.uasset'"));
-    //UStaticMesh* Asset = BaseMeshAsset.Object;
-    BaseMesh = BaseMeshAsset.Object;
 
+    BaseMesh = BaseMeshAsset.Object;
 
     BaseMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BaseMesh"));
     BaseMeshComponent->SetupAttachment(RootComponent);
 
     BaseMeshComponent->SetStaticMesh(BaseMesh);
+
+	BaseMeshComponent->SetSimulatePhysics(true);
 }
 
 ASpawnableActor::~ASpawnableActor()
@@ -41,19 +42,4 @@ void ASpawnableActor::BeginDestroy()
 void ASpawnableActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-}
-
-
-void ASpawnableActor::SetMesh()
-{
-    // NB: Everything below segfaults
-    //BaseMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BaseMesh"));
-    //BaseMesh->SetupAttachment(RootComponent);
-
-    /*
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaseMeshAsset(TEXT("StaticMesh'/Game/StarterContent/Props/MaterialSphere.MaterialSphere'"));
-    if (BaseMeshAsset.Object)
-    {
-        BaseMesh->SetStaticMesh(BaseMeshAsset.Object);
-    }*/
 }

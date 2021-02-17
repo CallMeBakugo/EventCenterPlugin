@@ -4,6 +4,8 @@
 
 #include "Engine/World.h"
 #include "UObject/Object.h"
+#include "Math/UnrealMathUtility.h"
+
 
 DEFINE_LOG_CATEGORY(SpawningActorLog);
 
@@ -37,11 +39,12 @@ void ASpawningActor::Tick(float DeltaTime)
 
 void ASpawningActor::Spawn()
 {
-	//SpawnActor<ASpawnableActor>(this, this);
+	float x = FMath::RandRange(-1000.0f, 1000.0f);
+	float y = FMath::RandRange(-1000.0f, 1000.0f);
+	float z = FMath::RandRange(-1000.0f, 1000.0f);
 
-	FTransform location;
+	FVector location(x, y, z);
 	FRotator rotation;
-	//GetWorld()->SpawnActor<ASpawnableActor>(ASpawnableActor::StaticClass(), &spawnLocation);
 
 	/*ASpawnableActor* spawnedActor = (ASpawnableActor*)GetWorld()->SpawnActor(
 		ASpawnableActor::StaticClass(), 
@@ -54,11 +57,9 @@ void ASpawningActor::Spawn()
 		nullptr, // owner
 		nullptr // instigator
 	);*/
-	//ASpawnableActor* spawnedActor = (ASpawnableActor*)GetWorld()->SpawnActor<ASpawnableActor>(&spawnLocation);
+
+	// TODO(bt): This will memory leak.
 	ASpawnableActor* spawnedActor = (ASpawnableActor*)GetWorld()->SpawnActor(ASpawnableActor::StaticClass());
-
-	spawnedActor->SetMesh();
-
-
+	spawnedActor->SetActorLocationAndRotation(location, rotation, false, 0, ETeleportType::ResetPhysics);
 }
 

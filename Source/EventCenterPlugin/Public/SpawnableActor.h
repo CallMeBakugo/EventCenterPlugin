@@ -20,8 +20,6 @@ public:
 	ASpawnableActor();
 	~ASpawnableActor();
 
-	void SetMesh();
-
 	/** Mesh to use */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawnableActor", meta = (AllowPrivateAccess = "true"))
 		class UStaticMeshComponent* BaseMeshComponent;
