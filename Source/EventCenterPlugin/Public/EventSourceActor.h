@@ -59,10 +59,6 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "EventCenter")
 		void Unsubscribe(const FString& Channel);
 
-	/** I have no idea what do... */
-	UPROPERTY(BlueprintAssignable)
-		FSubscribeReply SubscribeReplyy;
-
 	/** Again, what do. */
 	UPROPERTY(BlueprintAssignable)
 		FMySubscriberDelegate MyDelegate;
