@@ -18,7 +18,13 @@ public class EventCenterPlugin : ModuleRules
 				//  Add this in the Unreal Engine Plugins menu. 
 				//  If not present, use the Epic Games Launcher's Unreal Library Marketplace.
 				"RedisPlugin/Public", 
-				"RedisPlugin/Classes" 
+				"RedisPlugin/Classes",
+
+				// NB(bt): Using the commercial BlueprintWebSocket plugin described in README.md
+				//  Add this in the Unreal Engine Plugins menu. 
+				//  If not present, use the Epic Games Launcher's Unreal Library Marketplace.
+				"BlueprintWebSocket/Public"
+				//"BlueprintWebSocket/Private",
 			}
 			);
 				
@@ -39,7 +45,12 @@ public class EventCenterPlugin : ModuleRules
 				// NB(bt): Using the commercial Redis Plugin by GameSeed (AKA "SDRedis")
 				//  Add this in the Unreal Engine Plugins menu. 
 				//  If not present, use the Epic Games Launcher's Unreal Library Marketplace.
-				"RedisPlugin"
+				"RedisPlugin",
+
+				// NB(bt): Using the commercial BlueprintWebSocket plugin described in README.md
+				//  Add this in the Unreal Engine Plugins menu. 
+				//  If not present, use the Epic Games Launcher's Unreal Library Marketplace.
+				"BlueprintWebSocket"
 			}
 			);
 			

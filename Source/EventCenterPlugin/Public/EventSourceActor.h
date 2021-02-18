@@ -7,6 +7,9 @@
 // RedisPlugin
 #include "RedisObject.h"
 
+// BlueprintWebSocketPlugin
+#include "BlueprintWebSocketWrapper.h"
+
 // EventCenterPlugin
 #include "EventSourceActor.generated.h"
 
