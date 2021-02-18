@@ -34,6 +34,7 @@ void AEventSourceActor::BeginPlay()
 {
 	Super::BeginPlay();
 
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "BeginPlay() - 2");
 	UE_LOG(EventSourceLog, Log, TEXT("BeginPlay()"));
 
 	if (redis == nullptr) {
@@ -55,6 +56,16 @@ void AEventSourceActor::BeginDestroy()
 void AEventSourceActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	
+	float time = GetGameTimeSinceCreation();
+
+	if (time - timerLastTime > 15.0) {
+		timerLastTime = time;
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "seconds elapsed");
+		redis->Unsubscribe(TEXT("second"));
+		redis->Subscribe(TEXT("second"));
+	}
+
 
 	// NB: Handled by RedisObject internal delegate
 	//redis->Tick(DeltaTime);

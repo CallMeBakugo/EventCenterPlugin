@@ -77,6 +77,9 @@ private:
 	UFUNCTION()
 	void InternalSubscribeCallback(FString Channel, FString Message);
 
+	// For a timer calculation.
+	float timerLastTime = 0.0f;
+
 public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
