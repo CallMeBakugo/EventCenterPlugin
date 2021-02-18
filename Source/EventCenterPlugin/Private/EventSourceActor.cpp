@@ -5,7 +5,8 @@
 DEFINE_LOG_CATEGORY(EventSourceLog);
 
 AEventSourceActor::AEventSourceActor() :
-	redis(nullptr)
+	redis(nullptr),
+	WebSocket(nullptr)
 {
 	UE_LOG(EventSourceLog, Log, TEXT("CTOR()"));
 
@@ -17,6 +18,7 @@ AEventSourceActor::AEventSourceActor() :
 	//redis = CreateDefaultSubobject<URedisObject>(TEXT("RedisObject"));
 
 	//RootComponent = redis;
+
 }
 
 AEventSourceActor::~AEventSourceActor()
@@ -132,5 +134,65 @@ void AEventSourceActor::InternalSubscribeCallback(FString Channel, FString Messa
 		MyDelegate.Broadcast(Channel, Message);
 
 	}
+}
+
+// ======================================= web sockets =============================================
+
+void AEventSourceActor::OnConnected() 
+{
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "OnConnected");
+	UE_LOG(EventSourceLog, Log, TEXT("OnConnected"));
+
+	WebSocket->SendMessage(TEXT("Hello Server!"));
+}
+
+void AEventSourceActor::OnConnectionError(const FString& Error)
+{
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "OnConnectionError");
+	UE_LOG(EventSourceLog, Log, TEXT("OnConnectionError"));
+
+	// Connection failed.
+	UE_LOG(EventSourceLog, Error, TEXT("Failed to connect: %s."), *Error);
+}
+
+void AEventSourceActor::OnClosed(int64 StatusCode, const FString& Reason, bool bWasClean)
+{
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "OnClosed");
+	UE_LOG(EventSourceLog, Log, TEXT("OnClosed"));
+
+	UE_LOG(EventSourceLog, Warning, TEXT("Connection closed: %d:%s. Clean: %d"), StatusCode, *Reason, bWasClean);
+}
+
+void AEventSourceActor::OnMessage(const FString& Message)
+{
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "OnMessage");
+	UE_LOG(EventSourceLog, Log, TEXT("OnMessage"));
+
+	UE_LOG(EventSourceLog, Log, TEXT("New message: %s"), *Message);
+}
+
+void AEventSourceActor::OnRawMessage(const TArray<uint8>& Data, int32 BytesRemaining)
+{
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "OnRawMessage");
+	UE_LOG(EventSourceLog, Log, TEXT("OnRawMessage"));
+
+	UE_LOG(EventSourceLog, Log, TEXT("New binary message: %d bytes and %d bytes remaining."), Data.Num(), BytesRemaining);
+}
+
+void AEventSourceActor::OnMessageSent(const FString& Message)
+{
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "OnMessageSent");
+	UE_LOG(EventSourceLog, Log, TEXT("OnMessageSent"));
+
+	UE_LOG(EventSourceLog, Log, TEXT("We just sent %s to the server."), *Message);
+}
+
+void AEventSourceActor::SetupWebSockets()
+{
+	if (WebSocket == nullptr) {
+		WebSocket = UBlueprintWebSocket::CreateWebSocket();
+	}
+
+	WebSocket->Connect(TEXT("ws://localhost:8765/"), TEXT("ws"));
 }
 

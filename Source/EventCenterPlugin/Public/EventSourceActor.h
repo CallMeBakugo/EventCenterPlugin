@@ -8,6 +8,7 @@
 #include "RedisObject.h"
 
 // BlueprintWebSocketPlugin
+// Docs: https://github.com/Pandoa/BlueprintWebSocket
 #include "BlueprintWebSocketWrapper.h"
 
 // EventCenterPlugin
@@ -66,14 +67,29 @@ public:
 	UPROPERTY(BlueprintAssignable)
 		FMySubscriberDelegate MyDelegate;
 
+	/** Set up websockets.*/
+	UFUNCTION(BlueprintCallable, Category = "EventCenter")
+	void SetupWebSockets();
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
 	virtual void BeginDestroy() override;
 
+	// websocket callbacks
+	UFUNCTION() void OnConnected();
+	UFUNCTION() void OnConnectionError(const FString& Error);
+	UFUNCTION() void OnClosed(int64 StatusCode, const FString& Reason, bool bWasClean);
+	UFUNCTION() void OnMessage(const FString& Message);
+	UFUNCTION() void OnRawMessage(const TArray<uint8>& Data, int32 BytesRemaining);
+	UFUNCTION() void OnMessageSent(const FString& Message);
+
 private:
 	URedisObject* redis;
+	
+	UPROPERTY()
+	UBlueprintWebSocket* WebSocket;
 
 	// Handle callbacks.
 	// NB(bt): Declared 'UFUNCTION()' so reflection enables as a delegate callback.
