@@ -14,12 +14,6 @@ public class EventCenterPlugin : ModuleRules
 			new string[] {
 				// ... add public include paths required here ...
 
-				// NB(bt): Using the commercial Redis Plugin by GameSeed (AKA "SDRedis")
-				//  Add this in the Unreal Engine Plugins menu. 
-				//  If not present, use the Epic Games Launcher's Unreal Library Marketplace.
-				"RedisPlugin/Public", 
-				"RedisPlugin/Classes",
-
 				// NB(bt): Using the commercial BlueprintWebSocket plugin described in README.md
 				//  Add this in the Unreal Engine Plugins menu. 
 				//  If not present, use the Epic Games Launcher's Unreal Library Marketplace.
@@ -41,11 +35,6 @@ public class EventCenterPlugin : ModuleRules
 			{
 				"Core",
 				// ... add other public dependencies that you statically link with here ...
-
-				// NB(bt): Using the commercial Redis Plugin by GameSeed (AKA "SDRedis")
-				//  Add this in the Unreal Engine Plugins menu. 
-				//  If not present, use the Epic Games Launcher's Unreal Library Marketplace.
-				"RedisPlugin",
 
 				// NB(bt): Using the commercial BlueprintWebSocket plugin described in README.md
 				//  Add this in the Unreal Engine Plugins menu. 
