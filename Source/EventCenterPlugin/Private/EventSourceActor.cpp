@@ -183,8 +183,22 @@ void AEventSourceActor::OnMessageSent(const FString& Message)
 {
 	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "OnMessageSent");
 	UE_LOG(EventSourceLog, Log, TEXT("OnMessageSent"));
-
 	UE_LOG(EventSourceLog, Log, TEXT("We just sent %s to the server."), *Message);
+
+
+	FString channel, payload;
+	bool result = Message.Split(TEXT("|"), &channel, &payload);
+
+	if (!result) {
+		return;
+	}
+
+	if (!delegateSubscriptions.Contains(channel)) {
+		return;
+	}
+
+	delegateSubscriptions[channel].Execute(channel, payload);
+
 }
 
 void AEventSourceActor::SetupWebSockets()
@@ -206,3 +220,35 @@ void AEventSourceActor::SetupWebSockets()
 	WebSocket->Connect(TEXT("ws://localhost:8765/"), TEXT("ws"));
 }
 
+/*void AEventSourceActor::AssignEvent(FString& eventName, TScriptInterface<IEventHandlerInterface> handler)
+{
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "AssignEvent");
+	UE_LOG(EventSourceLog, Log, TEXT("AssignEvent"));
+
+	//TScriptDelegate<TWeakPtr> ourDelegate = TScriptDelegate<TWeakPtr>();
+
+	//ourDelegate.BindUFunction(handler.GetObject(), &IEventHandlerInterface::HandleEvent);
+
+	IEventHandlerInterface* iface = Cast<IEventHandlerInterface>(handler.GetObject());
+	
+
+	//MyDelegate2.AddDynamic(iface, &IEventHandlerInterface::HandleEvent2);
+	//MyDelegate2.AddDynamic((UObject*)iface, &IEventHandlerInterface::HandleEvent2);
+
+	//MyDelegate2.AddDynamic(handler.GetObject(), &IEventHandlerInterface::HandleEvent2);
+	//MyDelegate2.AddDynamic(handler.GetObject(), "HandleEvent2");
+	
+	UObject* uobject = Cast<UObject>(handler.GetObject());
+
+	//MyDelegate2.AddDynamic(handler->_getUObject(), &IEventHandlerInterface::HandleEvent2);
+}*/
+
+/*void AEventSourceActor::AssignEvent2(FString& eventName, UObject& object, FMySubscriberRefDelegate& theDelegate)
+{
+
+}*/
+
+void AEventSourceActor::BindSingleDelegateForChannel(const FString& channel, const FMySubscriberRefDelegate& delegateDef)
+{
+	delegateSubscriptions.Add(channel, delegateDef);
+}

@@ -6,10 +6,12 @@ I tried Redis PubSub first, but the plugin I found was buggy. I'm trying WebSock
 
 ## Installation
 
-Here are the plugins I use:
+Install the [BlueprintWebSocket](https://www.unrealengine.com/marketplace/en-US/product/blueprintwebsocket) 
+plugin (paid/commercial) from the Epic/Unreal Marketplace. It's not expensive and has great documentation.
 
-* [SDRedis](https://www.unrealengine.com/marketplace/en-US/product/sdredis) (paid/commercial) - this is flaky and disconnects. Attempts to reconnect segfault. 
-* [BlueprintWebSocket](https://www.unrealengine.com/marketplace/en-US/product/blueprintwebsocket) (paid/commercial) - much better docs. Untested. 
+## Usage
+
+It's expected to wire events up in the `Level Blueprint`.
 
 ## Python testing
 

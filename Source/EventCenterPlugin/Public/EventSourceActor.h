@@ -7,6 +7,9 @@
 // RedisPlugin
 #include "RedisObject.h"
 
+// Event system
+#include "EventHandlerInterface.h"
+
 // BlueprintWebSocketPlugin
 // Docs: https://github.com/Pandoa/BlueprintWebSocket
 #include "BlueprintWebSocketWrapper.h"
@@ -16,6 +19,8 @@
 
 DECLARE_LOG_CATEGORY_EXTERN(EventSourceLog, Log, All);
 
+// TODO(bt): Make this not an actor. Consider UObject. Also consider a singleton.
+
 /**
  * AEventSourceActor
  *
@@ -23,6 +28,8 @@ DECLARE_LOG_CATEGORY_EXTERN(EventSourceLog, Log, All);
  */
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FMySubscriberDelegate, FString, Channel, FString, Message);
+
+DECLARE_DYNAMIC_DELEGATE_TwoParams(FMySubscriberRefDelegate, const FString&, Channel, const FString&, Message);
 
 // NB(bt): "Blueprintable" seems to remove the ability to add BP event nodes.
 UCLASS()
@@ -63,13 +70,30 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "EventCenter")
 		void Unsubscribe(const FString& Channel);
 
-	/** Again, what do. */
+	/** This allows event binding from blueprint. */
 	UPROPERTY(BlueprintAssignable)
 		FMySubscriberDelegate MyDelegate;
+
+	/** 
+	 * Bind a delegate to a channel. Note that we can't multicast.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "EventCenter")
+	void BindSingleDelegateForChannel(const FString& channel, const FMySubscriberRefDelegate& delegateDef);
 
 	/** Set up websockets.*/
 	UFUNCTION(BlueprintCallable, Category = "EventCenter")
 	void SetupWebSockets();
+
+	/** This is an experiment */
+	//UFUNCTION(BlueprintCallable, Category = "EventCenter")
+	//void AssignEvent(FString& eventName, TScriptInterface<IEventHandlerInterface> handler);
+
+
+	// This won't work because we don't know what the function is
+	//void AssignEvent2(FString& eventName, UObject& object, FMySubscriberRefDelegate& theDelegate);
+
+	//FMySubscriberRefDelegate MyDelegate2;
+
 
 protected:
 	// Called when the game starts or when spawned
@@ -90,6 +114,11 @@ private:
 	
 	UPROPERTY()
 	UBlueprintWebSocket* WebSocket;
+
+
+	// TODO(bt): Value type can be wrapped in a class to add additional routing. 
+	// Multiple delegation signatures, "pause/muting", etc.
+    TMap<FString, FMySubscriberRefDelegate> delegateSubscriptions;
 
 	// Handle callbacks.
 	// NB(bt): Declared 'UFUNCTION()' so reflection enables as a delegate callback.
