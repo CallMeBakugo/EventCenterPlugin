@@ -169,22 +169,6 @@ void AEventSourceActor::OnMessage(const FString& Message)
 	UE_LOG(EventSourceLog, Log, TEXT("OnMessage"));
 
 	UE_LOG(EventSourceLog, Log, TEXT("New message: %s"), *Message);
-}
-
-void AEventSourceActor::OnRawMessage(const TArray<uint8>& Data, int32 BytesRemaining)
-{
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "OnRawMessage");
-	UE_LOG(EventSourceLog, Log, TEXT("OnRawMessage"));
-
-	UE_LOG(EventSourceLog, Log, TEXT("New binary message: %d bytes and %d bytes remaining."), Data.Num(), BytesRemaining);
-}
-
-void AEventSourceActor::OnMessageSent(const FString& Message)
-{
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "OnMessageSent");
-	UE_LOG(EventSourceLog, Log, TEXT("OnMessageSent"));
-	UE_LOG(EventSourceLog, Log, TEXT("We just sent %s to the server."), *Message);
-
 
 	FString channel, payload;
 	bool result = Message.Split(TEXT("|"), &channel, &payload);
@@ -205,6 +189,21 @@ void AEventSourceActor::OnMessageSent(const FString& Message)
 	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "Executing delegate");
 	delegateSubscriptions[channel].Execute(channel, payload);
 
+}
+
+void AEventSourceActor::OnRawMessage(const TArray<uint8>& Data, int32 BytesRemaining)
+{
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "OnRawMessage");
+	UE_LOG(EventSourceLog, Log, TEXT("OnRawMessage"));
+
+	UE_LOG(EventSourceLog, Log, TEXT("New binary message: %d bytes and %d bytes remaining."), Data.Num(), BytesRemaining);
+}
+
+void AEventSourceActor::OnMessageSent(const FString& Message)
+{
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, "OnMessageSent");
+	UE_LOG(EventSourceLog, Log, TEXT("OnMessageSent"));
+	UE_LOG(EventSourceLog, Log, TEXT("We just sent %s to the server."), *Message);
 }
 
 void AEventSourceActor::SetupWebSockets()
