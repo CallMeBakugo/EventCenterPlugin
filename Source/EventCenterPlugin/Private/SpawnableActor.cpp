@@ -27,8 +27,14 @@ ASpawnableActor::ASpawnableActor()
 	*/
 
 	// NB: Only valid to call in the CTOR.
-    BaseMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BaseMesh"));
-    BaseMeshComponent->SetupAttachment(RootComponent);
+    //BaseMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BaseMesh"));
+    //BaseMeshComponent->SetupAttachment(RootComponent);
+
+	// Attach a mesh to the object to try to turn on physics.
+	// Maybe not necessary...
+	//static ConstructorHelpers::FObjectFinder<UStaticMesh> BaseMeshAsset(TEXT("StaticMesh'/Game/StarterContent/Props/MaterialSphere.MaterialSphere'"));
+    //BaseMeshComponent->SetStaticMesh(BaseMeshAsset.Object);
+	//BaseMeshComponent->SetSimulatePhysics(true);
 }
 
 ASpawnableActor::~ASpawnableActor()
@@ -51,7 +57,7 @@ void ASpawnableActor::Tick(float DeltaTime)
 }
 
 // TODO: This doesn't work outside of constructor
-void ASpawnableActor::SetMeshByString(const FString& meshName) 
+/*void ASpawnableActor::SetMeshByString(const FString& meshName) 
 {
 	// Attach a mesh to the object.
 	// eg. TEXT("StaticMesh'/Game/StarterContent/Props/MaterialSphere.MaterialSphere'")
@@ -64,14 +70,16 @@ void ASpawnableActor::SetMeshByString(const FString& meshName)
     BaseMeshComponent->SetStaticMesh(BaseMesh);
 
 	BaseMeshComponent->SetSimulatePhysics(true);
-}
+}*/
 
-void ASpawnableActor::SetMesh(UStaticMesh* staticMesh) 
+// Works!!
+/*void ASpawnableActor::SetMesh(UStaticMesh* staticMesh) 
 {
 	BaseMesh = staticMesh;
     BaseMeshComponent->SetStaticMesh(BaseMesh);
 	BaseMeshComponent->SetSimulatePhysics(true);
-}
+	BaseMeshComponent->UpdateCollisionFromStaticMesh();
+}*/
 
 void ASpawnableActor::StartDestroyTimer(float seconds)
 {

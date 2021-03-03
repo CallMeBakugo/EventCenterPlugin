@@ -6,6 +6,8 @@
 
 // EventCenterPlugin
 #include "SpawnableActor.h"
+#include "SpawnableSkeletalMeshActor.h"
+#include "SpawnableStaticMeshActor.h"
 #include "SpawningActor.generated.h"
 
 DECLARE_LOG_CATEGORY_EXTERN(SpawningActorLog, Log, All);
@@ -25,13 +27,21 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "SpawningActor")
 	ASpawnableActor* Spawn();
 
+	/** Create actor. */
+	UFUNCTION(BlueprintCallable, Category = "SpawningActor")
+	ASpawnableStaticMeshActor* SpawnStaticMeshActor();
+
+	/** Create actor. */
+	UFUNCTION(BlueprintCallable, Category = "SpawningActor")
+	ASpawnableSkeletalMeshActor* SpawnSkeletalMeshActor();
+
 	/** Create actor with delegation callback. */
 	UFUNCTION(BlueprintCallable, Category = "SpawningActor")
 	void SpawnCallback(FString Channel, FString Message);
 
 	/** Mesh to use */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawningActor", meta = (AllowPrivateAccess = "true"))
-		class UStaticMeshComponent* BaseMesh;
+	class UStaticMeshComponent* BaseMesh;
 
 protected:
 	// Called when the game starts or when spawned

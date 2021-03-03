@@ -22,19 +22,19 @@ public:
 	~ASpawnableActor();
 
 	/** Mesh to use */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawnableActor", meta = (AllowPrivateAccess = "true"))
-	class UStaticMeshComponent* BaseMeshComponent;
+	//UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawnableActor", meta = (AllowPrivateAccess = "true"))
+	//class UStaticMeshComponent* BaseMeshComponent;
 
 	/** Mesh to use */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawnableActor", meta = (AllowPrivateAccess = "true"))
-	class UStaticMesh* BaseMesh;
+	//UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawnableActor", meta = (AllowPrivateAccess = "true"))
+	//class UStaticMesh* BaseMesh;
 
 	// FIXME: This won't work outside of the ctor :(
-	UFUNCTION(BlueprintCallable, Category = "SpawnableActor")
-	void SetMeshByString(const FString& meshName);
+	//UFUNCTION(BlueprintCallable, Category = "SpawnableActor")
+	//void SetMeshByString(const FString& meshName);
 
-	UFUNCTION(BlueprintCallable, Category = "SpawnableActor")
-	void SetMesh(UStaticMesh* staticMesh);
+	//UFUNCTION(BlueprintCallable, Category = "SpawnableActor")
+	//void SetMesh(UStaticMesh* staticMesh);
 
 	/** Set a timer to destroy this actor. */
 	void StartDestroyTimer(float seconds);

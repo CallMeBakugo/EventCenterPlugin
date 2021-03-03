@@ -49,9 +49,85 @@ ASpawnableActor* ASpawningActor::Spawn()
 
 	// Teleport actor randomly
 	// TODO(bt): Put this in front of the camera, or on the (camera -> player) arc!
-	float x = FMath::RandRange(-100.0f, 100.0f);
-	float y = FMath::RandRange(-100.0f, 100.0f);
-	float z = FMath::RandRange(-100.0f, 100.0f);
+	float x = FMath::RandRange(-4000.0f, 4000.0f);
+	float y = FMath::RandRange(-4000.0f, 4000.0f);
+	float z = FMath::RandRange(3000.0f, 10000.0f);
+
+	FVector location(
+		playerLocation.X + x, 
+		playerLocation.Y + y, 
+		playerLocation.Z + z
+	);
+
+	FRotator rotation;
+	spawnedActor->SetActorLocationAndRotation(
+		location, 
+		rotation, 
+		false, 
+		0, 
+		ETeleportType::ResetPhysics
+	);
+
+	// We don't want to keep the actor around indefinitely since they may pile up unused.
+	// Optionally, we could maintain a queue and cull the oldest actors.
+	spawnedActor->StartDestroyTimer(10.0);
+
+	return spawnedActor;
+}
+
+ASpawnableStaticMeshActor* ASpawningActor::SpawnStaticMeshActor()
+{
+	// Spawn actor
+	// TODO(bt): This will memory leak.
+	ASpawnableStaticMeshActor* spawnedActor = (ASpawnableStaticMeshActor*)GetWorld()->SpawnActor(ASpawnableStaticMeshActor::StaticClass());
+
+	// Get player location
+	FVector playerLocation = GetWorld()->GetFirstPlayerController()->GetPawn()->GetActorLocation();
+
+
+	// Teleport actor randomly
+	// TODO(bt): Put this in front of the camera, or on the (camera -> player) arc!
+	float x = FMath::RandRange(-4000.0f, 4000.0f);
+	float y = FMath::RandRange(-4000.0f, 4000.0f);
+	float z = FMath::RandRange(3000.0f, 10000.0f);
+
+	FVector location(
+		playerLocation.X + x, 
+		playerLocation.Y + y, 
+		playerLocation.Z + z
+	);
+
+	FRotator rotation;
+	spawnedActor->SetActorLocationAndRotation(
+		location, 
+		rotation, 
+		false, 
+		0, 
+		ETeleportType::ResetPhysics
+	);
+
+	// We don't want to keep the actor around indefinitely since they may pile up unused.
+	// Optionally, we could maintain a queue and cull the oldest actors.
+	spawnedActor->StartDestroyTimer(10.0);
+
+	return spawnedActor;
+}
+
+ASpawnableSkeletalMeshActor* ASpawningActor::SpawnSkeletalMeshActor()
+{
+	// Spawn actor
+	// TODO(bt): This will memory leak.
+	ASpawnableSkeletalMeshActor* spawnedActor = (ASpawnableSkeletalMeshActor*)GetWorld()->SpawnActor(ASpawnableSkeletalMeshActor::StaticClass());
+
+	// Get player location
+	FVector playerLocation = GetWorld()->GetFirstPlayerController()->GetPawn()->GetActorLocation();
+
+
+	// Teleport actor randomly
+	// TODO(bt): Put this in front of the camera, or on the (camera -> player) arc!
+	float x = FMath::RandRange(-4000.0f, 4000.0f);
+	float y = FMath::RandRange(-4000.0f, 4000.0f);
+	float z = FMath::RandRange(3000.0f, 10000.0f);
 
 	FVector location(
 		playerLocation.X + x, 
