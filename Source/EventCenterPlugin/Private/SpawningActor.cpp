@@ -37,7 +37,7 @@ void ASpawningActor::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 }
 
-void ASpawningActor::Spawn()
+ASpawnableActor* ASpawningActor::Spawn()
 {
 	// Spawn actor
 	// TODO(bt): This will memory leak.
@@ -56,6 +56,8 @@ void ASpawningActor::Spawn()
 	// We don't want to keep the actor around indefinitely since they may pile up unused.
 	// Optionally, we could maintain a queue and cull the oldest actors.
 	spawnedActor->StartDestroyTimer(10.0);
+
+	return spawnedActor;
 }
 
 void ASpawningActor::SpawnCallback(FString Channel, FString Message)

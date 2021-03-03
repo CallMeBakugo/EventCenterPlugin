@@ -12,8 +12,9 @@ ASpawnableActor::ASpawnableActor()
 	// You can turn this off to improve performance if you don't need it.
     PrimaryActorTick.bCanEverTick = true;
 
+    /*
 	// Attach a mesh to the object.
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaseMeshAsset(TEXT("StaticMesh'/Game/StarterContent/Props/MaterialSphere.MaterialSphere'"));
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> BaseMeshAsset(TEXT("StaticMesh'/Game/StarterContent/Props/MaterialSphere.MaterialSphere'"));
 
     BaseMesh = BaseMeshAsset.Object;
 
@@ -23,6 +24,11 @@ ASpawnableActor::ASpawnableActor()
     BaseMeshComponent->SetStaticMesh(BaseMesh);
 
 	BaseMeshComponent->SetSimulatePhysics(true);
+	*/
+
+	// NB: Only valid to call in the CTOR.
+    BaseMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BaseMesh"));
+    BaseMeshComponent->SetupAttachment(RootComponent);
 }
 
 ASpawnableActor::~ASpawnableActor()
@@ -44,6 +50,28 @@ void ASpawnableActor::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 }
 
+// TODO: This doesn't work outside of constructor
+void ASpawnableActor::SetMeshByString(const FString& meshName) 
+{
+	// Attach a mesh to the object.
+	// eg. TEXT("StaticMesh'/Game/StarterContent/Props/MaterialSphere.MaterialSphere'")
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BaseMeshAsset(*meshName);
+
+    BaseMesh = BaseMeshAsset.Object;
+
+    BaseMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BaseMesh"));
+
+    BaseMeshComponent->SetStaticMesh(BaseMesh);
+
+	BaseMeshComponent->SetSimulatePhysics(true);
+}
+
+void ASpawnableActor::SetMesh(UStaticMesh* staticMesh) 
+{
+	BaseMesh = staticMesh;
+    BaseMeshComponent->SetStaticMesh(BaseMesh);
+	BaseMeshComponent->SetSimulatePhysics(true);
+}
 
 void ASpawnableActor::StartDestroyTimer(float seconds)
 {

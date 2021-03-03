@@ -4,8 +4,6 @@
 #include "UObject/NoExportTypes.h"
 #include "UObject/Interface.h"
 
-
-
 #include "EventHandlerInterface.generated.h"
 
 /**

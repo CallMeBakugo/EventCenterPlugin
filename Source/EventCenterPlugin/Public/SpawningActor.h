@@ -5,6 +5,7 @@
 #include "UObject/NoExportTypes.h"
 
 // EventCenterPlugin
+#include "SpawnableActor.h"
 #include "SpawningActor.generated.h"
 
 DECLARE_LOG_CATEGORY_EXTERN(SpawningActorLog, Log, All);
@@ -22,11 +23,11 @@ public:
 
 	/** Create actor. */
 	UFUNCTION(BlueprintCallable, Category = "SpawningActor")
-		void Spawn();
+	ASpawnableActor* Spawn();
 
 	/** Create actor with delegation callback. */
 	UFUNCTION(BlueprintCallable, Category = "SpawningActor")
-		void SpawnCallback(FString Channel, FString Message);
+	void SpawnCallback(FString Channel, FString Message);
 
 	/** Mesh to use */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "SpawningActor", meta = (AllowPrivateAccess = "true"))
