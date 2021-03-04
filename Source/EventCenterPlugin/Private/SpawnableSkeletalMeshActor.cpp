@@ -24,6 +24,8 @@ ASpawnableSkeletalMeshActor::~ASpawnableSkeletalMeshActor() {
 
 void ASpawnableSkeletalMeshActor::SetSpawnableSkeletalMesh(USkeletalMesh* skeletalMesh) 
 {
+	UE_LOG(SpawnableSkeletalMeshActorLog, Log, TEXT("SetSpawnableSkeletalMesh()"));
+
 	BaseMesh = skeletalMesh;
 
     BaseMeshComponent->SetSkeletalMesh(BaseMesh);
