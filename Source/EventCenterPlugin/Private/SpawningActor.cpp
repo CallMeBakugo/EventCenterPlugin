@@ -70,7 +70,7 @@ ASpawnableActor* ASpawningActor::Spawn()
 
 	// We don't want to keep the actor around indefinitely since they may pile up unused.
 	// Optionally, we could maintain a queue and cull the oldest actors.
-	spawnedActor->StartDestroyTimer(10.0);
+	spawnedActor->StartDestroyTimer(100.0);
 
 	return spawnedActor;
 }
@@ -108,20 +108,23 @@ ASpawnableStaticMeshActor* ASpawningActor::SpawnStaticMeshActor()
 
 	// We don't want to keep the actor around indefinitely since they may pile up unused.
 	// Optionally, we could maintain a queue and cull the oldest actors.
-	spawnedActor->StartDestroyTimer(10.0);
+	spawnedActor->StartDestroyTimer(100.0);
 
 	return spawnedActor;
 }
 
 ASpawnableSkeletalMeshActor* ASpawningActor::SpawnSkeletalMeshActor()
 {
+	FActorSpawnParameters actorSpawnParams;
+	actorSpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
 	// Spawn actor
 	// TODO(bt): This will memory leak.
-	ASpawnableSkeletalMeshActor* spawnedActor = (ASpawnableSkeletalMeshActor*)GetWorld()->SpawnActor(ASpawnableSkeletalMeshActor::StaticClass());
+	//ASpawnableSkeletalMeshActor* spawnedActor = 
+	//	(ASpawnableSkeletalMeshActor*)GetWorld()->SpawnActor(ASpawnableSkeletalMeshActor::StaticClass());
 
 	// Get player location
 	FVector playerLocation = GetWorld()->GetFirstPlayerController()->GetPawn()->GetActorLocation();
-
 
 	// Teleport actor randomly
 	// TODO(bt): Put this in front of the camera, or on the (camera -> player) arc!
@@ -136,17 +139,25 @@ ASpawnableSkeletalMeshActor* ASpawningActor::SpawnSkeletalMeshActor()
 	);
 
 	FRotator rotation;
-	spawnedActor->SetActorLocationAndRotation(
+	/*spawnedActor->SetActorLocationAndRotation(
 		location, 
 		rotation, 
 		false, 
 		0, 
 		ETeleportType::ResetPhysics
-	);
+	);*/
+
+	ASpawnableSkeletalMeshActor* spawnedActor = 
+		(ASpawnableSkeletalMeshActor*)GetWorld()->SpawnActor(
+			ASpawnableSkeletalMeshActor::StaticClass(),
+			&location,
+			&rotation,
+			actorSpawnParams
+		);
 
 	// We don't want to keep the actor around indefinitely since they may pile up unused.
 	// Optionally, we could maintain a queue and cull the oldest actors.
-	spawnedActor->StartDestroyTimer(10.0);
+	spawnedActor->StartDestroyTimer(100.0);
 
 	return spawnedActor;
 }

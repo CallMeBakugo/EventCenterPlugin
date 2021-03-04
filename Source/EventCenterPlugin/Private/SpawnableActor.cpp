@@ -6,7 +6,7 @@ DEFINE_LOG_CATEGORY(SpawnableActorLog);
 
 ASpawnableActor::ASpawnableActor()
 {
-	UE_LOG(EventSourceLog, Log, TEXT("CTOR()"));
+	UE_LOG(SpawnableActorLog, Log, TEXT("CTOR()"));
 
 	// Set this actor to call Tick() every frame. 
 	// You can turn this off to improve performance if you don't need it.
