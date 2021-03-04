@@ -24,7 +24,7 @@ ASpawnableSkeletalMeshActor::~ASpawnableSkeletalMeshActor() {
 
 void ASpawnableSkeletalMeshActor::SetSpawnableSkeletalMesh(USkeletalMesh* skeletalMesh) 
 {
-	UE_LOG(SpawnableSkeletalMeshActorLog, Log, TEXT("SetSpawnableSkeletalMesh()"));
+	UE_LOG(SpawnableSkeletalMeshActorLog, Log, TEXT("SetSpawnableSkeletalMesh()z"));
 
 	BaseMesh = skeletalMesh;
 
@@ -33,6 +33,10 @@ void ASpawnableSkeletalMeshActor::SetSpawnableSkeletalMesh(USkeletalMesh* skelet
 	BaseMeshComponent->SetCollisionObjectType(ECollisionChannel::ECC_PhysicsBody);
 	BaseMeshComponent->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 	BaseMeshComponent->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Block);
+
+	BaseMeshComponent->SetSimulatePhysics(true);
+
+
 
 	//BaseMeshComponent->SetAllBodiesCollisionObjectType(ECollisionChannel::ECC_PhysicsBody);
 	
