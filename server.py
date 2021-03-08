@@ -11,8 +11,18 @@ from aioredis.pubsub import Receiver
 from aioredis.abc import AbcChannel
 
 CHANNELS = [
+  # Text to speech
+  'tts',
+  'say',
   'vocode',
+
+  # Object generation
   'spawn',
+
+  # Teleport
+  'warp',
+
+  # Misc
   'testing',
 ]
 

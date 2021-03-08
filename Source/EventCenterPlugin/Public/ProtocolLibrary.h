@@ -18,4 +18,8 @@ public:
 	// Decode TTS instructions
 	UFUNCTION(BlueprintPure, Category = "EventCenterHelperFunctions")
 	static FTtsRequest DecodeTtsPayload(const FString& payload);
+
+	// Decode Spawn instructions
+	UFUNCTION(BlueprintPure, Category = "EventCenterHelperFunctions")
+	static FSpawnRequest DecodeSpawnPayload(const FString& payload);
 };

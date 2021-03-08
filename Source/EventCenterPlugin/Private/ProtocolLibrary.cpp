@@ -13,20 +13,38 @@ FTtsRequest UProtocolLibrary::DecodeTtsPayload(const FString& payload)
 	if (input.Split(TEXT("|"), &Left, &input)) {
 		username = Left;
 
-		if (input.Split(TEXT("|"), &Left, &Right)) {
+		if (input.Split(TEXT(" "), &Left, &Right)) {
 			voiceName = Left;
 			text = Right;
 		}
 	}
 
 	FTtsRequest request = FTtsRequest();
-	request.Username = username;
-	request.VoiceName = voiceName;
-	request.Text = text;
+	request.Username = username.TrimStartAndEnd();
+	request.VoiceName = voiceName.TrimStartAndEnd();
+	request.Text = text.TrimStartAndEnd();
 
 	return request;
 }
 
-/*void UProtocolLibrary::DecodeTtsPayload()
+FSpawnRequest UProtocolLibrary::DecodeSpawnPayload(const FString& payload)
 {
-}*/
+	FString input = payload;
+
+	FString username = TEXT("");
+	FString model = TEXT("");
+
+	FString Left, Right;
+
+	if (input.Split(TEXT("|"), &Left, &Right)) {
+		username = Left;
+		model = Right;
+	}
+
+	FSpawnRequest request = FSpawnRequest();
+	request.Username = username.TrimStartAndEnd();
+	request.Model = model.TrimStartAndEnd();
+
+	return request;
+}
+
