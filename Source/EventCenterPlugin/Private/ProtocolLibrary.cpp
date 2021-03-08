@@ -2,11 +2,27 @@
 
 FTtsRequest UProtocolLibrary::DecodeTtsPayload(const FString& payload)
 {
-	FTtsRequest request = FTtsRequest();
+	FString input = payload;
 
-	request.Username = FString(TEXT("user"));
-	request.VoiceName = FString(TEXT("sonic"));
-	request.Text = FString(TEXT("gotta go fast"));
+	FString username = TEXT("");
+	FString voiceName = TEXT("");
+	FString text = TEXT("");
+
+	FString Left, Right;
+
+	if (input.Split(TEXT("|"), &Left, &input)) {
+		username = Left;
+
+		if (input.Split(TEXT("|"), &Left, &Right)) {
+			voiceName = Left;
+			text = Right;
+		}
+	}
+
+	FTtsRequest request = FTtsRequest();
+	request.Username = username;
+	request.VoiceName = voiceName;
+	request.Text = text;
 
 	return request;
 }
