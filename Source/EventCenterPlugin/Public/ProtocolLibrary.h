@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
 
+// Function Library
 #include "Kismet/BlueprintFunctionLibrary.h"
 
 #include "ProtocolTypes.h"
@@ -15,6 +16,8 @@ class EVENTCENTERPLUGIN_API UProtocolLibrary : public UBlueprintFunctionLibrary
 	GENERATED_BODY()
 
 public:
+	// TODO: Take map as an input to make this even easier! Find the default key "default".
+
 	// Decode TTS instructions
 	UFUNCTION(BlueprintPure, Category = "EventCenterHelperFunctions")
 	static FTtsRequest DecodeTtsPayload(const FString& payload);
