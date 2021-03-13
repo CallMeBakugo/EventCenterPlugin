@@ -39,3 +39,18 @@ public:
 	FString Model;
 };
 
+/**
+ * Warp instructions
+ */
+USTRUCT(BlueprintType)
+struct EVENTCENTERPLUGIN_API FWarpRequest {
+	GENERATED_BODY()
+
+public:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	FString Username;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	FString LevelName;
+};
+

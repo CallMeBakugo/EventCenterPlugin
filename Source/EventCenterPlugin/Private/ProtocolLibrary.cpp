@@ -48,3 +48,23 @@ FSpawnRequest UProtocolLibrary::DecodeSpawnPayload(const FString& payload)
 	return request;
 }
 
+FWarpRequest UProtocolLibrary::DecodeWarpPayload(const FString& payload)
+{
+	FString input = payload;
+
+	FString username = TEXT("");
+	FString level = TEXT("");
+
+	FString Left, Right;
+
+	if (input.Split(TEXT("|"), &Left, &Right)) {
+		username = Left;
+		level = Right;
+	}
+
+	FWarpRequest request = FWarpRequest();
+	request.Username = username.TrimStartAndEnd();
+	request.LevelName = level.TrimStartAndEnd();
+
+	return request;
+}

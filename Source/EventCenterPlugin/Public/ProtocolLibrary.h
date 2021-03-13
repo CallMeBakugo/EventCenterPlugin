@@ -25,4 +25,8 @@ public:
 	// Decode Spawn instructions
 	UFUNCTION(BlueprintPure, Category = "EventCenterHelperFunctions")
 	static FSpawnRequest DecodeSpawnPayload(const FString& payload);
+
+	// Decode Warp instructions
+	UFUNCTION(BlueprintPure, Category = "EventCenterHelperFunctions")
+	static FWarpRequest DecodeWarpPayload(const FString& payload);
 };
