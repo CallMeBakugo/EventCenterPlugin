@@ -1,8 +1,6 @@
 # EventCenterPlugin
 
-(WIP) Subscribe to events. 
-
-I tried Redis PubSub first, but the plugin I found was buggy. I'm trying WebSockets now.
+This experimental Unreal Engine plugin lets a level Blueprint respond to events published by another process. A Python bridge subscribes to Redis channels and forwards their messages to Unreal over a local WebSocket. The bridge keeps the Redis client outside the game.
 
 ## Installation
 
@@ -50,11 +48,7 @@ It's expected to wire events up in the `Level Blueprint`.
 
 ## Python testing
 
-I stand up a websocket+pubsub system like so:
-
-```
-PS C:\Users\echel\OneDrive\Documents\Unreal Projects\RedisTestProject\Plugins\EventCenterPlugin> .\python\Scripts\Activate.ps1
-```
+From the plugin directory, create an untracked `secrets.toml` with `redis_url = "redis://localhost:6379/0"` for a local Redis server. Activate the virtual environment and run `python server.py`. With Redis running locally, run `python publisher.py` in a second terminal to send messages on the `testing` channel.
 
 ## Notes
 
